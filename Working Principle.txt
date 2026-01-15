@@ -1,0 +1,138 @@
+## 📘 AZS Combined Monitor – Qısa İş Prinsipi
+
+### 1️⃣ Proqramın işə düşməsi
+
+* Proqram **ofisdəki kompüterdə** işə salınır.
+* Eyni anda **iki paralel proses** başlayır:
+
+  * **Debug monitorinqi**
+  * **ClientServer monitorinqi**
+
+---
+
+### 2️⃣ Kassaların yoxlanması (Kassa01 – Kassa10)
+
+* Proqram **\10.40.7.58\SharedData** qovluğunu yoxlayır.
+* Hər kassa üçün:
+
+  * `KassaXX\debug` qovluğu varmı?
+  * `done.ok` faylı varmı?
+
+---
+
+### 3️⃣ Yeni debug aşkar ediləndə
+
+* Əgər:
+
+  * `debug` qovluğu VARSA
+  * `done.ok` YOXDURSA
+* O zaman proses başlayır.
+
+---
+
+### 4️⃣ Debug-un ofis kompüterinə köçürülməsi
+
+* Köhnə `C:\Abak\debug` silinir.
+* Yeni debug:
+
+  ```
+  KassaXX\debug → C:\Abak\debug
+  ```
+* Bu mərhələ **avtomatik** edilir.
+
+---
+
+### 5️⃣ done.ok faylının yaradılması
+
+* Müvafiq kassanın qovluğunda:
+
+  ```
+  KassaXX\done.ok
+  ```
+* Tarix–saat ilə yaradılır.
+* Bu, həmin debug-un artıq oxunduğunu bildirir.
+
+---
+
+### 6️⃣ Operator təsdiqi gözlənilir (“davam et”)
+
+* Proqram **1 dəqiqə** gözləyir.
+* Operator konsola **“davam et”** yazmalıdır.
+
+---
+
+### 7️⃣ Təsdiq verilməzsə (timeout)
+
+* 1 dəqiqə ərzində **“davam et” yazılmasa**:
+
+  * Remote deploy **edilmir**
+  * Digər kassaların və ClientServer-in monitorinqi **davam edir**
+  * Proqram **bloklanmır**
+
+---
+
+### 8️⃣ Təsdiq verildikdə (davam et)
+
+* Həmin kassaya uyğun virtual yol hesablanır:
+
+  ```
+  C:\VirtualKassalar\KassaXX\C\Debug
+  ```
+
+---
+
+### 9️⃣ AZS.exe.config yenilənməsi
+
+* `AZS.exe.config`:
+
+  * **Virtual kassadan oxunur**
+  * `C:\Abak\debug` içinə kopyalanır
+* Bu addım məcburidir və ayrıca loglanır:
+
+  ```
+  🧩 AZS.exe.config yeniləndi
+  ```
+
+---
+
+### 🔟 Virtual kassaya remote deploy
+
+* Köhnə debug arxivlənir:
+
+  ```
+  Debug_yyyy-MM-dd_HH-mm-ss
+  ```
+* Yeni debug deploy edilir:
+
+  ```
+  C:\Abak\debug → C:\VirtualKassalar\KassaXX\C\Debug
+  ```
+
+---
+
+### 1️⃣1️⃣ ClientServer monitorinqi
+
+* `C:\Abak\Loads\ClientServer` qovluğu izlənir.
+* Yeni ClientServer gəlsə:
+
+  * Köhnə proseslər bağlanır
+  * Köhnə qovluq arxivlənir
+  * Yeni versiya yerləşdirilir
+  * `ServerQebul.exe` avtomatik işə salınır
+
+---
+
+### 1️⃣2️⃣ Proqramın fasiləsiz işi
+
+* Bütün proseslər:
+
+  * **Paralel**
+  * **Avtomatik**
+  * **Bloklanmadan**
+* Hər **60 saniyədən bir** təkrar yoxlanılır.
+
+---
+
+### ✅ Qısa yekun (1 cümləlik)
+
+> Bu proqram ofisdən idarə olunaraq 10 kassaya qədər olan sistemlərdə debug və ClientServer yenilənməsini operator təsdiqi ilə təhlükəsiz və avtomatik şəkildə həyata keçirir.

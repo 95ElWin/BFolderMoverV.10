@@ -1,0 +1,12 @@
+{
+  "Kassalar": {
+    "Kassa01": {
+      "CDiskPath": "\\\\DESKTOP-7BIOSOR\\C",
+      "SqlConnection": "Data Source=ELVINM-YDM;Initial Catalog=kassa;User ID=sa;Password=A374474!;Encrypt=False;TrustServerCertificate=True;Connection Timeout=30;"
+    },
+    "Kassa02": {
+      "CDiskPath": "C:\\Kassa02Test",
+      "SqlConnection": "Data Source=ELVINM-YDM;Initial Catalog=kassa;User ID=sa;Password=A374474!;Encrypt=False;TrustServerCertificate=True;Connection Timeout=30;"
+    }
+  }
+}
